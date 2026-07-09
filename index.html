@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>นับยา ATB</title>
+<meta name="description" content="แอปนับวันยาปฏิชีวนะ (ATB) ครบคอร์ส โดย เภสัชรพ.นิคมคำสร้อย">
+<meta name="theme-color" content="#D96B33">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="app-header">
+    <div class="header-row">
+      <div class="avatar">
+        <svg viewBox="0 0 100 100" width="66" height="66" aria-label="แมวอ้วน">
+          <ellipse cx="50" cy="62" rx="34" ry="28" fill="#F0A868"></ellipse>
+          <circle cx="50" cy="38" r="22" fill="#F0A868"></circle>
+          <polygon points="32,24 30,8 44,18" fill="#F0A868"></polygon>
+          <polygon points="68,24 70,8 56,18" fill="#F0A868"></polygon>
+          <polygon points="34,22 33,12 42,19" fill="#F7C9A3"></polygon>
+          <polygon points="66,22 67,12 58,19" fill="#F7C9A3"></polygon>
+          <ellipse cx="50" cy="70" rx="20" ry="16" fill="#FDF1E3"></ellipse>
+          <circle cx="42" cy="37" r="3" fill="#3A2A1E"></circle>
+          <circle cx="58" cy="37" r="3" fill="#3A2A1E"></circle>
+          <ellipse cx="50" cy="44" rx="3" ry="2" fill="#C4432E"></ellipse>
+          <path d="M46 48 Q50 52 54 48" stroke="#3A2A1E" stroke-width="1.8" fill="none" stroke-linecap="round"></path>
+          <circle cx="34" cy="44" r="4" fill="#F5B8A0" opacity="0.7"></circle>
+          <circle cx="66" cy="44" r="4" fill="#F5B8A0" opacity="0.7"></circle>
+          <ellipse cx="30" cy="74" rx="8" ry="6" fill="#F0A868"></ellipse>
+          <ellipse cx="70" cy="74" rx="8" ry="6" fill="#F0A868"></ellipse>
+        </svg>
+      </div>
+      <div class="header-text">
+        <div class="header-title-row">
+          <div class="app-title">นับยา ATB</div>
+          <div class="today-label" id="today-label"></div>
+        </div>
+        <div class="app-subtitle">โดย เภสัชรพ.นิคมคำสร้อย</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="form-section">
+    <form class="med-form" id="med-form" novalidate>
+      <label class="field">
+        <span class="field-label">ชื่อยา</span>
+        <select name="fDrug" id="f-drug" class="select-input">
+          <option value="">— เลือกยา —</option>
+          <option value="Ampicillin 1 g inj.">Ampicillin 1 g inj.</option>
+          <option value="Ceftazidime 1 g inj.">Ceftazidime 1 g inj.</option>
+          <option value="Cefazolin 1 g inj.">Cefazolin 1 g inj.</option>
+          <option value="Ceftriaxone 1 g inj.">Ceftriaxone 1 g inj.</option>
+          <option value="Cloxacillin 1 g inj.">Cloxacillin 1 g inj.</option>
+          <option value="Metronidazole 500 mg inj.">Metronidazole 500 mg inj.</option>
+          <option value="Cefotaxime 1 g inj.">Cefotaxime 1 g inj.</option>
+          <option value="Meropenem 1 g inj.">Meropenem 1 g inj.</option>
+          <option value="Piperacillin/Tazobactam 1 g inj.">Piperacillin/Tazobactam 1 g inj.</option>
+          <option value="Clindamycin 600 mg inj.">Clindamycin 600 mg inj.</option>
+          <option value="Benzathine penicillin G 1.2 mU inj.">Benzathine penicillin G 1.2 mU inj.</option>
+          <option value="Gentamycin inj. 80 mg./2 mL amp.">Gentamycin inj. 80 mg./2 mL amp.</option>
+          <option value="Azithromycin 250 mg. tab">Azithromycin 250 mg. tab</option>
+          <option value="Levofloxacin 500 mg. tab">Levofloxacin 500 mg. tab</option>
+          <option value="__other__">อื่นๆ (พิมพ์เอง)</option>
+        </select>
+      </label>
+
+      <div class="field" id="other-drug-wrap" hidden>
+        <input name="fDrugOther" id="f-drug-other" placeholder="พิมพ์ชื่อยา" class="text-input" autocomplete="off">
+      </div>
+
+      <div class="row-2">
+        <label class="field field-grow-13">
+          <span class="field-label">เริ่มวันที่ (dose แรก)</span>
+          <input name="fStart" id="f-start" type="date" class="date-input">
+        </label>
+        <label class="field field-grow-1">
+          <span class="field-label">ครบกี่วัน</span>
+          <input name="fDays" id="f-days" type="number" min="1" max="60" class="number-input">
+        </label>
+      </div>
+
+      <div class="field">
+        <span class="field-label">รอบเวลาบริหารยา (น.)</span>
+        <div class="preset-grid" id="preset-grid"></div>
+        <div class="variant-box" id="variant-box" hidden></div>
+      </div>
+
+      <div class="start-round-section" id="start-round-section" hidden>
+        <span class="field-label">dose แรกให้รอบไหน</span>
+        <div class="chip-row" id="start-round-row"></div>
+      </div>
+
+      <div class="preview-box" id="preview-box" hidden></div>
+      <div class="error-text" id="error-box" hidden></div>
+
+      <button type="button" class="add-btn" id="add-btn">＋ เพิ่มยา</button>
+    </form>
+  </div>
+
+  <div class="med-list-section">
+    <div class="empty-state" id="empty-state" hidden>ยังไม่มียา — เพิ่มยาตัวแรกด้านบน</div>
+    <div id="med-list"></div>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="footer-note">นับวันแบบ Day 1 = วันเริ่มยา · ข้อมูลเก็บในเครื่องนี้</div>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>

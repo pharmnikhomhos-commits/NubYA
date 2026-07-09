@@ -1,0 +1,17 @@
+{
+  "name": "นับยา ATB",
+  "short_name": "นับยา ATB",
+  "description": "แอปนับวันยาปฏิชีวนะ (ATB) ครบคอร์ส โดย เภสัชรพ.นิคมคำสร้อย",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F3",
+  "theme_color": "#D96B33",
+  "lang": "th",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
